@@ -1,73 +1,38 @@
 <!DOCTYPE html>
 <html lang="es">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hub Gamer — Test de Reacción y Guías</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Mi Juego en GitHub Pages</title>
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
-  <body>
-  <header class="top-bar">
-    <h1>Hub Gamer</h1>
-    <nav>
-      <a href="#herramienta">Test de Reacción</a>
-      <a href="#guia">Guía</a>
-      <a href="#privacidad">Privacidad</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
+<body>
+  <header class="site-header">
+    <h1>Mi Juego</h1>
+    <p class="subtitle">Versión web segura alojada en GitHub Pages</p>
   </header>
 
-  <main class="container">
-    <section id="herramienta" class="card">
-      <h2>Test de Tiempo de Reacción (ms)</h2>
-      <p>Toca el recuadro cuando cambie a <strong>VERDE</strong>. Hazlo lo más rápido posible.</p>
-
-      <div id="reaction-box" class="box waiting" role="button" tabindex="0">
-        Toca aquí para empezar
-      </div>
-
-      <p id="reaction-result" class="result">Mejor marca: -- ms | Último intento: -- ms</p>
+  <main class="game-container">
+    <section class="hud" aria-label="Marcador">
+      <span>Puntos: <strong id="score">0</strong></span>
+      <span>Récord: <strong id="best-score">0</strong></span>
     </section>
 
-    <aside class="ad-slot" aria-label="Espacio publicitario">
-    <script>
-  atOptions = {
-    'key' : '1d4a425245d5c9de7688fa8d49f1a3bf',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://carwheelcn.com/22/1d4a425245d5c9de7688fa8d49f1a3bf"></script>
- <script>
-  atOptions = {
-    'key' : '19f98522295f789a620247cdb7d075b0',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://carwheelcn.com/22/19f98522295f789a620247cdb7d075b0"></script>
-    </aside>
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="600" height="400" aria-label="Área de juego"></canvas>
+    </div>
 
-    <section id="guia" class="card">
-      <h2>¿Qué es un buen tiempo de reacción en juegos?</h2>
-      <p>En juegos competitivos, el tiempo de reacción mide cuántos milisegundos tarda tu vista y tu mano en responder a un estímulo.</p>
-      <ul>
-        <li><strong>Menos de 180 ms:</strong> reflejos muy rápidos.</li>
-        <li><strong>180 ms a 250 ms:</strong> rango habitual en jugadores activos.</li>
-        <li><strong>Más de 250 ms:</strong> revisa fatiga, latencia de pantalla o entrada táctil/mouse.</li>
-      </ul>
-    </section>
-
-    <section id="privacidad" class="card legal">
-      <h2>Política de Privacidad y Contacto</h2>
-      <p>Este sitio muestra herramientas interactivas y contenido informativo. Si en el futuro se activan anuncios (como Google AdSense), los proveedores pueden usar cookies para mostrar anuncios relevantes.</p>
-      <p id="contacto">Contacto: agrega aquí tu correo o enlace de contacto cuando publiques el sitio.</p>
-    </section>
+    <div class="controls">
+      <button id="startBtn" type="button">Iniciar / Reiniciar</button>
+      <button id="pauseBtn" type="button">Pausar</button>
+    </div>
   </main>
 
-  <script src="app.js"></script>
+  <footer class="site-footer">
+    <p>Usa las flechas o A/D para moverte.</p>
+  </footer>
+
+  <script src="./js/game.js"></script>
 </body>
 </html>
